@@ -5,11 +5,16 @@ const requiredEnv = {
   apiBaseUrl: import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api"
 };
 
-for (const [key, value] of Object.entries(requiredEnv)) {
-  if (!value) {
-    throw new Error(`Missing required Vite environment variable: ${key}`);
-  }
-}
+/**
+ * Required variables absent from this build. main.tsx checks this before
+ * mounting and renders a visible configuration-error screen instead of
+ * letting the first consumer (Supabase client creation) crash the bundle
+ * into a blank page — e.g. when a hosting environment (Vercel Preview)
+ * is missing its VITE_* variables.
+ */
+export const missingEnvKeys = Object.entries(requiredEnv)
+  .filter(([, value]) => !value)
+  .map(([key]) => `VITE_${key.replace(/([A-Z])/g, "_$1").toUpperCase()}`);
 
 // Optional observability config. When a key is absent the corresponding
 // integration (Sentry error monitoring / PostHog analytics) stays disabled and
