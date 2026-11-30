@@ -30,7 +30,13 @@ do $$
       )
       where (active);
   exception
+    -- Re-running against a DB where the constraint was already applied (e.g.
+    -- via the dashboard SQL editor) must be a no-op. Postgres reports the
+    -- collision as duplicate_object (42710) when the constraint name is taken,
+    -- but as duplicate_table / "relation already exists" (42P07) when the
+    -- exclusion constraint's backing index name is taken — catch both.
     when duplicate_object then null;
+    when duplicate_table then null;
   end $$;
 
 commit;
