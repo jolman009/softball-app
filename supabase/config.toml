@@ -96,7 +96,8 @@ openai_api_key = "env(OPENAI_API_KEY)"
 
 # Email testing server. Emails sent with the local dev setup are not actually sent - rather, they
 # are monitored, and you can view the emails that would have been sent from the web interface.
-[inbucket]
+# (Renamed from [inbucket]: newer Supabase CLI versions reject the old section name.)
+[local_smtp]
 enabled = true
 # Port to use for the email testing server web interface.
 port = 55424
