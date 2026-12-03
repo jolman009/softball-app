@@ -49,4 +49,6 @@ jobs:
         run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
 
       - name: Push migrations
-        run: supabase db push
+        # --remote targets the linked project; newer CLI versions default
+        # db push to the local Docker stack, which doesn't exist in CI.
+        run: supabase db push --remote
