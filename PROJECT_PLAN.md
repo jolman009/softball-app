@@ -850,17 +850,17 @@ Tailwind CSS is the better fit because it can shape a custom sports brand withou
 
 > **Status legend:** ✅ done · 🟡 partial · 🔴 not started
 >
-> This roadmap is the long-range view. For the live, box-by-box checklist with commit references and dates, see [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) (the source of truth). Status below reflects that file as of 2026-06-05.
+> This roadmap is the long-range view. For the live, box-by-box checklist with commit references and dates, see [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) (the source of truth). Status below reflects actual state as of 2026-12-03.
 
 ### Phase 1 - Product Foundation 🟡
 
 - [ ] Finalize business rules *(still open — answers to be pinned in a `BUSINESS_RULES.md`)*
 - [x] Define cancellation/reschedule policy *(12 h client-side cancel cutoff enforced)*
-- [ ] Choose domain and business name *(still open)*
+- [ ] Choose domain and business name *(name chosen: **On Deck** — brand identity, logo, and wordmark shipped 2026-12; custom domain still open)*
 - [x] Define training types *(seeded: Batting, Pitching, Defense/Infield, Defense/Outfield, Other)*
 - [x] Define availability rules *(`coach_settings`: buffer / min-notice / max-window)*
 - [x] Create database schema *(`supabase/migrations/202605060001_initial_schema.sql` + RLS + overlap constraint)*
-- [x] Create design system *(Tailwind tokens: ink / field / clay / chalk; AA contrast verified)*
+- [x] Create design system *(Tailwind tokens: ink / field / clay / chalk; AA contrast verified; On Deck logo mark + wordmark in `apps/web/src/components/Logo.tsx`)*
 
 ### Phase 2 - Web MVP ✅ *(shipped 2026-05-25)*
 
@@ -905,7 +905,7 @@ Tailwind CSS is the better fit because it can shape a custom sports brand withou
 - [x] Mobile responsiveness audit
 - [x] Accessibility audit *(focus trap, skip link, ARIA, AA contrast)*
 
-> **Note:** Deployment & go-live is tracked as Phase 5.5 in [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) — code artifacts (`vercel.json`, `render.yaml`, CI) are committed; the remaining work is dashboard setup (Vercel/Render projects, prod env vars, prod OAuth) + a live smoke test. See also §15 (Deployment Strategy).
+> **Note:** Deployment & go-live is tracked as Phase 5.5 in [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md). As of 2026-12-03: the **web app is live on Vercel** (`softball-app-one.vercel.app`, auto-deploys `main`; Production and Preview env vars verified rendering, and a missing-env deployment now shows a visible config-error screen instead of a blank page). The **Deploy Supabase** workflow is repaired and green (scoped access token, `[local_smtp]` config rename, `db push --remote`), with prod migration history reconciled. Still open: the Render API service (§5.5.2), prod OAuth URLs, and the §5.5.5 go-live smoke test. See also §15 (Deployment Strategy).
 
 ### Phase 6 - Mobile App Packaging 🔴
 
@@ -923,7 +923,7 @@ Tailwind CSS is the better fit because it can shape a custom sports brand withou
 - [ ] Stripe payments
 - [ ] Packages and memberships
 - [ ] SMS reminders
-- [ ] Video upload *(foundation shipped in Phase 4.5; payment/AI layers pending)*
+- [ ] Video upload *(foundation shipped in Phase 4.5; HEVC→H.264 transcode prototype shipped 2026-07 behind `ENABLE_TRANSCODE`, admin-only, verified end-to-end; payment/AI layers pending)*
 - [ ] Progress tracking
 - [ ] AI-assisted coaching notes
 - [ ] Group clinics
